@@ -57,8 +57,6 @@ This Business Transaction tells us to know who is logging into the application.
 
 We open the details of the Business Transaction by right-clicking on its name. Then, we select the _“Edit Business Transaction”_ option on the pop-up menu.
 
-![In the "Easytravel" system profile, right-click on "Easytravel Logins By Username" and then select the third option from the top ("Edit Business Transaction")](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture03.gif)
-
 Once on this screen, the only modification we need to do is to check the _“export results via HTTP”_ button. This will send the captured data to the URL we configured in the previous step.
 
 The two other checkboxes are used to increase the details included in the data.
@@ -67,7 +65,7 @@ The two other checkboxes are used to increase the details included in the data.
 
 * **“Performance data”** allows the export of performance-related metrics from the PurePath (CPU time or suspension time for example).
 
-![Example of a Business Transaction definition screen](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture05.png)
+![In the "Easytravel" system profile, right-click on "Easytravel Logins By Username" and then select the third option from the top ("Edit Business Transaction")](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture03.gif)
 
 # How to create a Scala Play project
 
@@ -96,7 +94,7 @@ Now that it is installed, you can create a new play application by going into a 
     activator new DynatraceBtExport play-java
 ```
 
-![Screenshot of the command line when you create the project](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture06.png)
+![Screenshot of the command line when you create the project](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture04.gif)
 
 Where _‘DynatraceBtExport’_ is the name of your Play application. This will create all files required for a basic Play application. You can make sure it was all installed properly by then typing:
 
@@ -105,7 +103,7 @@ Where _‘DynatraceBtExport’_ is the name of your Play application. This will 
     activator run
 ```
 
-![Screenshot of the command line when you run the application](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture07.png)
+![Screenshot of the command line when you run the application](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture05.gif)
 
 This will launch the your Play application, letting you confirm that it all starts properly. Once you are done with it, you can then press `Ctrl + D` to stop the application from running.
 
@@ -196,7 +194,7 @@ A **".proto"** file describes the objects' format (like a WSDL in the web servic
 
 When you click, a new window will appear ((2) in the picture): click on the _"save to file"_ button and save the file somewhere on your disk ((3) in the picture).
 
-![How to retrieve the ".proto" file: Click on the hyperlink (1), a new window appears (2) and then click on the "save to file" button (3)](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture12.png)
+![How to retrieve the ".proto" file: Click on the hyperlink (1), a new window appears (2) and then click on the "save to file" button (3)](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture06.gif)
 
 ## Install the Protobuf compiler
 
@@ -274,7 +272,7 @@ This last information is returned as the first _“split measure”_ defined for
             }
 ```
 
-![This is how the source of your "HomeController" class should look like](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture15.png)
+![This is how the source of your "HomeController" class should look like](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture16.png)
 
 # Conclusion
 
