@@ -315,3 +315,7 @@ If you want to know more, I have posted the project on GitHub (found at [https:/
 <b name="f1">1</b> I could have used other frameworks and tools (NodeJS, Elastic Search...) but I know Play better and decided to go with a tool I work with every day. 😉[↵](#a1)
 
 <b name="f2">2</b> Play developers will not doubt notice that I am not using Play the way I should. I am perfectly aware of this but, for simplicity's sake, I decided to remain as basic as possible.[↵](#a2)
+
+***
+
+_The whole content of this article as well as its associated source files are under the Apache 2 License._
