@@ -1,6 +1,6 @@
 # How to use the AppMon Business Transaction feed to export data to a Play microservice
 
-My name is **Chris André** and I have been a [Dynatrace AppMon expert for years](https://ca.linkedin.com/in/chrisandre). So much so indeed, that I sometimes feel as if this tool was my own.
+My name is **Chris André** and I have been a [Dynatrace AppMon expert for years](www.linkedin.com/in/chrisandre). So much so indeed, that I sometimes feel as if this tool was my own.
 Unfortunately, being so used to it, I often get frustrated when I see that my customers don’t use it to its full extent. (Think of it as having a Ferrari and only using first gear: it’s nice and everybody envies you but you could do so much more)
 
 To remedy to this, I've created a step-by-step guide on how to use AppMon's real-time Business Transactions feed provided out of the box.
