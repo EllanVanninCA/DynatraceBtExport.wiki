@@ -5,7 +5,7 @@ Unfortunately, being so used to it, I often get frustrated when I see that my cu
 
 To remedy to this, I've created a step-by-step guide on how to use AppMon's real-time Business Transactions feed provided out of the box.
 
-In this case, I'll use a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/)<sup id="a1">[1](#f1)</sup>. This framework is often used in microservice architectures as it has multiple benefits: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large in-JVM data manipulation (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).  
+In this case, I'll use a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/)<sup name="a1">[1](#f1)</sup>. This framework is often used in microservice architectures as it has multiple benefits: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large in-JVM data manipulation (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).  
 This post will show you how to export data to such a powerful large-scale data processing and go beyond the possibilities offered by AppMon.
 
 For example, in my case, I decided to use the exported data in an **OLAP  datawarehouse** using [Mondrian](http://community.pentaho.com/projects/mondrian/). This would allow me to slice and dice the captured data and run more detailed analysis on what is happening on my website. Though it is not covered in this post, this might be the subject of another one.
@@ -35,9 +35,9 @@ We'll do this in the server settings window.
 
 ![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture01.gif)
 
-Once the new window is open, select the _“Realtime Streaming”_ tab ((1) in the picture below) and then the _“Business Transactions Feed”_ sub-tab ((2) in the picture).
+Once the new window is open, select the _“Realtime Streaming”_ tab and then the _“Business Transactions Feed”_ sub-tab.
 
-![To get to the "Business Transaction feed" window, please click on the "Realtime Streaming" menu (1) and then on the "Business Transaction feeds" tab (2)](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture02.gif)
+![To get to the "Business Transaction feed" window, please click on the "Realtime Streaming" menu and then on the "Business Transaction feeds" tab](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture02.gif)
 
 On this window, we activate the Business Transaction Feed by selecting the checkbox at the top and filling in the various fields. As you can see in my screenshot, I have only configured two of these fields:
 
@@ -190,11 +190,11 @@ Modifying it will tell Activator to import the library into the `CLASSPATH` and 
 
 ## Obtaining the ".proto" file
 
-A **".proto"** file describes the objects' format (like a WSDL in the web services world). You can download this file by clicking on the hyperlink in the _"Business Transaction feed"_ window ((1) in the picture below).
+A **".proto"** file describes the objects' format (like a WSDL in the web services world). You can download this file by clicking on the hyperlink in the _"Business Transaction feed"_ window.
 
-When you click, a new window will appear ((2) in the picture): click on the _"save to file"_ button and save the file somewhere on your disk ((3) in the picture).
+When you click, a new window will appear: click on the _"save to file"_ button and save the file somewhere on your disk.
 
-![How to retrieve the ".proto" file: Click on the hyperlink (1), a new window appears (2) and then click on the "save to file" button (3)](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture06.gif)
+![How to retrieve the ".proto" file: Click on the hyperlink, a new window appears and then click on the "save to file" button ](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture06.gif)
 
 ## Install the Protobuf compiler
 
@@ -238,7 +238,7 @@ Once the compiler completes, your source files will be located in the output fol
 
 We now have all the elements necessary to work with the data sent by the AppMon server. Let’s do something with it.
 
-Since the purpose of this post is to test the data export, we’ll keep it simple and only print the data to the standard error output.<sup id="a2">[2](#f2)</sup>
+Since the purpose of this post is to test the data export, we’ll keep it simple and only print the data to the standard error output.<sup name="a2">[2](#f2)</sup>
 
 Here is how we’ll do:
 * First of all, we retrieve the data from the request’s body and deserialize it.
@@ -282,5 +282,5 @@ If you want to know more, I have posted the project on GitHub (found at [https:/
 
 ***
 
-<b id="f1">1</b> I could have used other frameworks and tools (NodeJS, Elastic Search...) but I know Play better and decided to go with a tool I work with every day. 😉[↵](#a1)  
-<b id="f2">2</b> Play developers will not doubt notice that I am not using Play the way I should. I am perfectly aware of this but, for simplicity's sake, I decided to remain as basic as possible.[↵](#a2)
+<b name="f1">1</b> I could have used other frameworks and tools (NodeJS, Elastic Search...) but I know Play better and decided to go with a tool I work with every day. 😉[↵](#a1)  
+<b name="f2">2</b> Play developers will not doubt notice that I am not using Play the way I should. I am perfectly aware of this but, for simplicity's sake, I decided to remain as basic as possible.[↵](#a2)
