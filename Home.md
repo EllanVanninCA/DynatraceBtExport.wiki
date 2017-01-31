@@ -163,7 +163,7 @@ Now that we defined the new route, it is time for us to launch the application a
      activator run
 ```
 
-![Screenshot of the command line when you type "activator run"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture10.png)
+![Screenshot of the command line when you type "activator run"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture05.gif)
 
 This launches _Activator_ in development mode. **By default, it'll listen for incoming request on port 9000**. Let's give it a try!
 
