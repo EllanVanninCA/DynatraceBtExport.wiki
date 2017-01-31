@@ -32,7 +32,7 @@ To do so, we will go to the server settings window.
 
 Once the new window is open, we select the “realtime streaming” tab (1) and then the “Business Transactions feed” sub-tab (2).
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture03.png)
+![To get to the "Business Transaction feed" window, please click on the "Realtime Streaming" menu (1) and then on the "Business Transaction feeds" tab (2)](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture03.png)
 
 On this window, we activate the Business Transaction Feed by checking the checkbox at the top and fill the various fields. As you can see in my screenshot, I have only configured two of these fields:
 
@@ -51,7 +51,7 @@ This business transaction allows us to know who is logging into the application.
 
 We open the details of the Business Transaction by right-clicking on its name. Then, we select the “Edit Business Transaction” option on the pop-up menu.
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture04.png)
+![In the "Easytravel" system profile, right-click on "Easytravel Logins By Username" and then select the third option from the top ("Edit Business Transaction")](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture04.png)
 
 Once on this screen, the only modification we need to do is to check the “export results via HTTP”. This will send the captured data to the URL we configured in the previous step.
 
@@ -61,7 +61,7 @@ The two other checkboxes are used to increase the details of the data.
 
 * The other one (“Performance data”) allows the export of performance data from the purepath (CPU time or suspension time for example).
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture05.png)
+![Example of a Business Transaction definition screen](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture05.png)
 
 # How to create a Scala Play project
 
@@ -87,7 +87,7 @@ Now that activator is installed, you can create a new play application by going 
     activator new DynatraceBtExport play-java
 ```
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture06.png)
+![Screenshot of the command line when you create the project](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture06.png)
 
 Where ‘DynatraceBtExport’ is the name of your Play application. This will create all files required for a basic Play application. You can make sure it was all installed properly by then typing:
 
@@ -96,7 +96,7 @@ Where ‘DynatraceBtExport’ is the name of your Play application. This will cr
     activator run
 ```
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture07.png)
+![Screenshot of the command line when you run the application](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture07.png)
 
 This will launch the demo application and you can make sure it all starts properly. Once you are done with it, you can then press “Ctrl + D” to stop the application from running.
 
@@ -110,7 +110,7 @@ Play has Controller classes used to process incoming requests. These classes hav
 
 Here, we generated some methods within the class "controllers.HomeController" in the last step. Since we haven't implemented any logic yet, let's reuse the method 'index' to process the requests sent by the remote server. Our previous step generated this method and, in order to make sure we execute our code, we'll change the code to something more customized ("hello DT world" anyone?).
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture08.png)
+![This is how the source of your "HomeController" class should look like](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture08.png)
 
 ## Then, we need to tell Play that we want a specific URL to be the Dynatrace server's target.
 
@@ -130,7 +130,7 @@ In our case, the AppMon server will send us a POST request with a body that cont
 
 This maps the method 'index' from my Controller class to all POST request addressed to the specified URI.
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture09.png)
+![This is how the source of your "routes" file should look like](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture09.png)
 
 ## Run the application in dev mode to test it.
 
@@ -140,7 +140,7 @@ Now that we defined the new route, it is time for us to launch the application a
      activator run
 ```
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture10.png)
+![Screenshot of the command line when you type "activator run"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture10.png)
 
 This launches SBT in development mode. By default, it'll listen for incoming request on port 9000. Let's give it a try!
 
@@ -150,7 +150,7 @@ Since we the HTTP method we want to try is POST, we can't just type the address 
     curl "http://localhost:9000/btExportUri" -X POST
 ```
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture11.png)
+![Screenshot of the command line when you type 'curl "http://localhost:9000/btExportUri" -X POST'](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture11.png)
 
 This command works on Linux and on OS X and will display the result message on the stdout.
 
@@ -166,7 +166,7 @@ A ".proto" file describes the objects' format (like a WSDL in the web services' 
 
 When you click, a new window will appear (2): click then on the "save to file" button and save the file somewhere on your disk (3).
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture12.png)
+![How to retrieve the ".proto" file: Click on the hyperlink (1), a new window appears (2) and then click on the "save to file" button (3)](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture12.png)
 
 ## Install the Protobuf compiler
 
@@ -183,7 +183,7 @@ Once the compiler is installed, you can test the installation by typing the foll
     protoc --version
 ```
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture13.png)
+![Screenshot of the command line when you type the command](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture13.png)
 
 This will return the version of the protobuf compiler you have installed on your system.
 
@@ -216,7 +216,7 @@ To remedy to this problem, the easiest way is to edit the 'build.sbt' file locat
 
 This will tell Activator to import the library into the classpath and use it. Once it reloads, all previous compilation errors should now have disappeared.
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture14.png)
+![This is how your "build.sbt" file should look like once you're done](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture14.png)
 
 # Use the object to read data when we receive it
 
@@ -255,7 +255,7 @@ This last information is returned as the first “split measure” defined for t
             }
 ```
 
-![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture15.png)
+![This is how the source of your "HomeController" class should look like](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture15.png)
 
 # Conclusion
 
