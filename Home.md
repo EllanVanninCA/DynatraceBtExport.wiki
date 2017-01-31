@@ -12,7 +12,15 @@ For example, in my case, I decided to use the exported data in an **OLAP  datawa
 
 Today, to remain as simple as possible, I will focus on the data export. While doing it, **I'll avoid platform specifics** so everyone can understand what I am doing and adapt it to their system.
 
-# Description of what Business Transactions are and recap of what we’ll do
+## AppMon configuration
+
+In this part, you will:
+
+- learn what a Business Transaction is.
+- learn where the server-wide configuration is located.
+- learn how to specify which Business Transaction should send its data.
+
+### Description of what Business Transactions are and AppMon server configuration
 
 Business Transactions (sometimes shortened as "BT") are a very powerful feature of AppMon.
 Think of them as queries applied to the transactions your system processes. These queries allow you to extract business data from elements of your application (parameters, method arguments, return values...) and create charts or execute deep analysis of your application.
@@ -48,7 +56,7 @@ On this window, we activate the Business Transaction Feed by selecting the check
 Other visible fields are security-related, we'll ignore them here.
 **Note, however, that you may need to configure them in your environment**
 
-# Configure the Business Transaction to send captured data to the remote system
+### Configure the Business Transaction to send captured data to the remote system
 
 Now that the server configuration is complete, let’s select the Business Transaction whose results we want to export.
 
@@ -67,11 +75,19 @@ The two other checkboxes are used to increase the details included in the data.
 
 ![In the "Easytravel" system profile, right-click on "Easytravel Logins By Username" and then select the third option from the top ("Edit Business Transaction")](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture03.gif)
 
-# How to create a Scala Play project
+## How to create a Scala Play project
 
 We have configured AppMon: now is the time to set up the application that will consume the data.
 
-## Get Activator installed on the system
+In this part, you will:
+
+- install _Activator_.
+- create a basic Play project.
+- modify the basic Play project to accept incoming POST requests.
+- learn how to launch the Play project in dev mode.
+- test if your application can accept POST requests.
+
+### Get Activator installed on the system
 
 Activator is a tool provided by [Lightbend](http://www.lightbend.com/), the editor supporting Play commercially.  It contains many different templates to kick-start your Play deployment.
 
@@ -85,7 +101,7 @@ To install Activator, you need to go through 3 steps:
 
 Be aware that the first time you launch activator, it will attempt to download the different libraries needed to launch. Please make sure you have an internet connection then.
 
-## Run the seeds
+### Run the seeds
 
 Activator provides you with templates that illustrate how to integrate various technologies. It also provides you with the basic skeleton of a Play application (called a **"seed"**).
 Now that it is installed, you can create a new play application by going into a new folder where you want to create your application and typing:
@@ -107,11 +123,11 @@ Where _‘DynatraceBtExport’_ is the name of your Play application. This will 
 
 This will launch the your Play application, letting you confirm that it all starts properly. Once you are done with it, you can then press `Ctrl + D` to stop the application from running.
 
-# Change the project to handle incoming requests
+### Change the project to handle incoming requests
 
 At this point, we've created the skeleton of our project: let's edit it so that it can handle the incoming requests.
 
-## First, we need to create (or reuse) a method contained in a Controller to handle incoming requests.
+#### First, we need to create (or reuse) a method contained in a Controller to handle incoming requests.
 
 Play has `Controller` classes used to process incoming requests. These classes have various methods that return `Action` objects describing the type of response to send back to the browser. For example, an `Ok` object is similar to an **HTTP 200 response**, an `InternalServerError` object maps to an **HTTP 500 response**…
 
@@ -119,7 +135,7 @@ Here, _Activator_ generated some methods within the class `controllers.HomeContr
 
 ![This is how the source of your "HomeController" class should look like](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture08.png)
 
-## Then, we need to tell Play that we want a specific URL to be the Dynatrace server's target.
+#### Then, we need to tell Play that we want a specific URL to be the Dynatrace server's target.
 
 To do that, we need to edit the file `routes` usually located under `<project root>/conf`. This file is the routing table of the incoming web requests and 3 parts divide it:
 
@@ -139,7 +155,7 @@ This maps the method `index` from my `Controller` class to all `POST` request ad
 
 ![This is how the source of your "routes" file should look like](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture09.png)
 
-## Run the application in dev mode to test it.
+#### Run the application in dev mode to test it.
 
 Now that we defined the new route, it is time for us to launch the application and make sure it works as expected. Fortunately for us, Play provides us with a development mode that allows us to test our modifications on the fly. The easiest way to launch it is to open the command line prompt and type the following command:
 
@@ -163,7 +179,15 @@ Since the HTTP method we want to try is `POST`, we **cannot** just type the addr
 
 For **Windows**, you will be able to use it if you installed _Cygwin_ on your machine. Otherwise, you might have to install a more specific tool (such as _Postman_) to run this test.
 
-# Import protobuf as a library for the _Activator_ project
+## Protobuf usage
+In this part, you will:
+
+- learn what protobuf is.
+- import its library into our Play project.
+- retrieve the _".proto"_ descriptor file from AppMon.
+- convert a _".proto"_ file into a Java class.
+
+### Import protobuf as a library for the _Activator_ project
 
 As mentioned before, the AppMon server posts its data using [Google's protobuf format](https://developers.google.com/protocol-buffers/) (AKA "Protocol Buffers").  
 Dynatrace chose this binary format for its platform-neutrality combined with its optimized speed and small bandwidth usage. As mentioned on the ["Why not use XML?"](https://developers.google.com/protocol-buffers/docs/overview#whynotxml) part of the Protobuf website , this format is:  
@@ -186,9 +210,9 @@ Modifying it will tell Activator to import the library into the `CLASSPATH` and 
 
 ![This is how your "build.sbt" file should look like once you're done](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture14.png)
 
-# Generate a java file from the protobuf file provided by Dynatrace
+### Generate a java file from the protobuf file provided by Dynatrace
 
-## Obtaining the ".proto" file
+#### Obtaining the ".proto" file
 
 A **".proto"** file describes the objects' format (like a WSDL in the web services world). You can download this file by clicking on the hyperlink in the _"Business Transaction feed"_ window.
 
@@ -196,14 +220,14 @@ When you click, a new window will appear: click on the _"save to file"_ button a
 
 ![How to retrieve the ".proto" file: Click on the hyperlink, a new window appears and then click on the "save to file" button ](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture06.gif)
 
-## Install the Protobuf compiler
+#### Install the Protobuf compiler
 
 Now we have the file, we can generate the java file that we'll use to deserialize the data.
 To do so, you first need to install the protobuf compiler: this program will convert the ".proto" file into its java translation.
 
 I will not get into the details of the installation process but you can download the installer binary on GitHub (https://github.com/google/protobuf).
 
-## Generate the java source file
+#### Generate the java source file
 
 Once the compiler is installed, you can test the installation by typing the following in the command line:
 
@@ -234,7 +258,13 @@ In my case, since I was in the same folder as my _".proto"_ file, I typed:
 
 Once the compiler completes, your source files will be located in the output folder.
 
-# Use the object to read data when we receive it
+## Use the object to read data when we receive it
+
+In this part, you will:
+
+- capture the body of a POST request
+- deserialize the content of the request into a Java object.
+- parse the Java object to display the data it contains.
 
 We now have all the elements necessary to work with the data sent by the AppMon server. Let’s do something with it.
 
@@ -274,7 +304,7 @@ This last information is returned as the first _“split measure”_ defined for
 
 ![This is how the source of your "HomeController" class should look like](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture16.png)
 
-# Conclusion
+## Conclusion
 
 As you can see, there is no black magic in exporting data to a remote system using the _“Business Transaction feed”_ feature from Dynatrace.
 As a matter of fact, it was remarkable how straightforward this was: in less than half a day of research, I was able to get the first version of this post running.
@@ -282,5 +312,6 @@ If you want to know more, I have posted the project on GitHub (found at [https:/
 
 ***
 
-<b name="f1">1</b> I could have used other frameworks and tools (NodeJS, Elastic Search...) but I know Play better and decided to go with a tool I work with every day. 😉[↵](#a1)  
+<b name="f1">1</b> I could have used other frameworks and tools (NodeJS, Elastic Search...) but I know Play better and decided to go with a tool I work with every day. 😉[↵](#a1)
+
 <b name="f2">2</b> Play developers will not doubt notice that I am not using Play the way I should. I am perfectly aware of this but, for simplicity's sake, I decided to remain as basic as possible.[↵](#a2)
