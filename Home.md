@@ -5,7 +5,7 @@ Unfortunately, being so used to it, I often get frustrated when I see that my cu
 
 To remedy to this, I decided to create a step-by-step guide on how to use the real-time Business Transactions feed provided out of the box.
 
-In this case, I have decided to use a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/). This framework is often used in microservice architectures as it has multiple assets: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large data manipulation on the JVM (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).
+In this case, I have decided to use a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/)<sup id="a1">[1](#f1)</sup>. This framework is often used in microservice architectures as it has multiple assets: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large data manipulation on the JVM (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).  
 This post will allow you to export data to such a powerful large-scale data processing and go beyond the possibilities offered by AppMon.
 
 For example, in my case, I decided to use the exported data in an **OLAP  datawarehouse** using [Mondrian](http://community.pentaho.com/projects/mondrian/). This would allow me to slice and dice the captured data and run more detailed analysis on what is happening on my website. Though it is not covered in this post, this might be the subject of another one.
@@ -72,7 +72,7 @@ The two other checkboxes are used to increase the details of the data.
 
 ## get Activator installed on the system
 
-Activator is a tool provided by [Lightbend](http://www.lightbend.com/), the editor behind Play. It contains many different templates to kick-start your Play deployment.
+Activator is a tool provided by [Lightbend](http://www.lightbend.com/), the editor supporting Play commercially.  It contains many different templates to kick-start your Play deployment.
 
 To install Activator, you need to go through 3 steps:
 
@@ -164,7 +164,15 @@ For **Windows**, you will be able to use it if you installed _Cygwin_ on your ma
 
 # Generate a java file from the protobuf file provided by Dynatrace
 
-As mentioned before, the AppMon server posts its data using [Google's protobuf format](https://developers.google.com/protocol-buffers/) (AKA "Protocol Buffers"). The server serializes a series of objects with the results of the Business Transaction using this protocol. The result of this serialization is then put into the body of a `POST` request sent to our application server.
+As mentioned before, the AppMon server posts its data using [Google's protobuf format](https://developers.google.com/protocol-buffers/) (AKA "Protocol Buffers").  
+Dynatrace chose this binary format for its platform-neutrality combined with its optimized speed and small bandwidth usage. As mentioned on the ["Why not use XML?"](https://developers.google.com/protocol-buffers/docs/overview#whynotxml) part of the Protobuf website , this format is:  
+> * simpler
+> * 3 to 10 times smaller
+> * 20 to 100 times faster
+> * less ambiguous
+> * generate data access classes that are easier to use programmatically  
+ 
+The server serializes a series of objects with the results of the Business Transaction using this protocol. The result of this serialization is then put into the body of a `POST` request sent to our application server.
 
 ## Obtaining the ".proto" file
 
@@ -228,7 +236,7 @@ This will tell Activator to import the library into the classpath and use it. On
 
 We now have all the elements necessary to work with the data sent by the AppMon server. Let’s do something with it.
 
-Since the purpose of this post is to test the data export, we’ll keep it simple and only print the data to the standard error output.
+Since the purpose of this post is to test the data export, we’ll keep it simple and only print the data to the standard error output.<sup id="a2">[2](#f2)</sup>
 
 Here is how we’ll do:
 * First of all, we retrieve the data from the request’s body and deserialize it.
@@ -268,3 +276,8 @@ This last information is returned as the first _“split measure”_ defined for
 As you can see, there is no black magic in exporting data to a remote system using the _“Business Transaction feed”_ feature from Dynatrace.
 As a matter of fact, it was remarkable how straightforward this was: in less than half a day of research, I was able to get the first version of this post running.
 If you want to know more, I have posted the project on GitHub (found at [https://github.com/EllanVanninCA/DynatraceBtExport](https://github.com/EllanVanninCA/DynatraceBtExport)). If there are any questions or comments, please feel free to let me know at [chris@ellan-vannin.ca](mailto:chris@ellan-vannin.ca) and it’ll be my pleasure to answer you!
+
+***
+
+<b id="f1">1</b> I could have used other frameworks and tools (NodeJS, Elastic Search...) but I know Play better and decided to go with a tool I work with every day. 😉[↵](#a1)  
+<b id="f2">2</b> Play developers will not doubt notice that I am not using Play the way I should. I am perfectly aware of this but, for simplicity's sake, I decided to remain as basic as possible.[↵](#a2)
