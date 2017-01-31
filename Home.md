@@ -4,18 +4,18 @@ Unfortunately, being so used to it, I am often frustrated when I see that my cus
 To remedy to this, I decided to create a step-by-step guide on how to use the real-time Business Transactions feed provided out of the box.
 
 In this case, I have decided to use a micro-services framework I have been using for years: [Play from Lightbend](https://www.playframework.com/). This framework is often used in microservice architectures as it has multiple assets: non-blocking IO, low memory usage, handles JSON natively… It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large data manipulation on the JVM (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).
-This post will allow you to export data to such a powerful large-scale data processing that would otherwise be impossible with AppMon.
+This post will allow you to export data to such a powerful large-scale data processing and go beyond the possibilities offered by AppMon.
 
 To remain as simple as possible, I will attempt to avoid the specifics of the platform so everyone can understand and adapt it to their system.
 
-# Description of what business transactions are and recap of what we’ll do
+# Description of what Business Transactions are and recap of what we’ll do
 
-Business transactions (sometimes shortened as "BT") are a very powerful functionality of AppMon.
+Business Transactions (sometimes shortened as "BT") are a very powerful functionality of AppMon.
 Think of them as queries applied to the transactions your system processes. These queries allow you to extract business data from elements of your application (parameters, method arguments, return values...) and create charts or execute deep analysis of your application.
 
 Thanks to this, you can answer questions such as "how many web requests have a response time longer than 1 second?" or "give me a list of all users who logged in more than once in the past 10 minutes".
 
-This is a fascinating subject but you can find a wealth of details online (For example, [the official documentation](https://community.dynatrace.com/community/display/DOCDT65/Usage+of+Business+Transactions) or [this blog post from Andi Grabner](https://www.dynatrace.com/blog/business-transaction-management-explained/)). For now, we'll focus on how to export data from an existing business transaction: in this case, we'll reuse an existing demo and print some of its data out.
+This is a fascinating subject but you can find a wealth of details online (For example, [the official documentation](https://community.dynatrace.com/community/display/DOCDT65/Usage+of+Business+Transactions) or [this blog post from Andi Grabner](https://www.dynatrace.com/blog/business-transaction-management-explained/)). For now, we'll focus on how to export data from an existing Business Transaction: in this case, we'll reuse an existing demo and print some of its data out.
 
 ![The AppMon server sends data to the webserver using a POST request](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture01.png)
 
@@ -45,10 +45,10 @@ Other visible fields are security-related. Since we have a very basic set-up, we
 
 # Configure the Business Transaction to send captured data to the remote system
 
-Now that the server configuration is complete, let’s select the business transaction we want to export data from.
+Now that the server configuration is complete, let’s select the Business Transaction we want to export data from.
 
-Here, I will use a business transaction from the demo system profile _“EasyTravel”_ called _“EasyTravel Logins by username”_. 
-This business transaction allows us to know who is logging into the application.
+Here, I will use a Business Transaction from the demo system profile _“EasyTravel”_ called _“EasyTravel Logins by username”_. 
+This Business Transaction allows us to know who is logging into the application.
 
 We open the details of the Business Transaction by right-clicking on its name. Then, we select the _“Edit Business Transaction”_ option on the pop-up menu.
 
@@ -58,9 +58,9 @@ Once on this screen, the only modification we need to do is to check the _“exp
 
 The two other checkboxes are used to increase the details of the data.
 
-* **“Purepath references”** allows you to drill-down back to the purepath from which the data comes from.
+* **“PurePath references”** allows you to drill-down back to the PurePath from which the data comes from.
 
-* The other one (**“Performance data”**) allows the export of performance data from the purepath (CPU time or suspension time for example).
+* The other one (**“Performance data”**) allows the export of performance data from the PurePath (CPU time or suspension time for example).
 
 ![Example of a Business Transaction definition screen](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture05.png)
 
@@ -160,7 +160,7 @@ For **Windows**, you will be able to use it if you installed _Cygwin_ on your ma
 
 # Generate a java file from the protobuf file provided by Dynatrace
 
-As mentioned before, the AppMon server posts its data using [Google's protobuf format](https://developers.google.com/protocol-buffers/) (AKA "Protocol Buffers"). The server serializes a series of objects with the results of the business transaction using this protocol. The result of this serialization is then put into the body of a `POST` request sent to our application server.
+As mentioned before, the AppMon server posts its data using [Google's protobuf format](https://developers.google.com/protocol-buffers/) (AKA "Protocol Buffers"). The server serializes a series of objects with the results of the Business Transaction using this protocol. The result of this serialization is then put into the body of a `POST` request sent to our application server.
 
 ## Obtaining the ".proto" file
 
@@ -238,13 +238,13 @@ To do so, I first retrieve the body of my request as a bytes array and parse it 
 
 * The deserialization returns a `BusinessTransactions` object that has an underlying list of `BusinessTransaction` objects (notice the missing **S** at the end?). Each `BusinessTransaction` object is itself composed of many `Occurrence` objects.
 
-The `BusinessTransaction` list is the list of all business transactions configured to send data through the interface.
+The `BusinessTransaction` list is the list of all Business Transactions configured to send data through the interface.
 
 For each object, you can identify it by using the `getName()` method that returns its name.
 
-Within each `BusinessTransaction`, we have a list of `Occurrence` objects which represents all purepaths matching the business transaction. Here, we will get the response time (obtained by calling `getResponseTime`) as well as the name of the associated user.
+Within each `BusinessTransaction`, we have a list of `Occurrence` objects which represents all PurePaths matching the Business Transaction. Here, we will get the response time (obtained by calling `getResponseTime`) as well as the name of the associated user.
 
-This last information is returned as the first _“split measure”_ defined for the business transaction. Here, it translates as the first dimension of the _“dimensions”_ attached to the occurrence.
+This last information is returned as the first _“split measure”_ defined for the Business Transaction. Here, it translates as the first dimension of the _“dimensions”_ attached to the occurrence.
 
 ```java
     List<BtExport.BusinessTransaction> businessTransactionList = bts.getBusinessTransactionsList();
