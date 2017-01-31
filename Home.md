@@ -31,7 +31,7 @@ To do so, we will go to the server settings window.
 
 ![You can get to the server settings window by clicking on "Settings" and then "Dynatrace Server"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture02.png)
 
-Once the new window is open, we select the “realtime streaming” tab (1) and then the “Business Transactions feed” sub-tab (2).
+Once the new window is open, we select the “realtime streaming” tab ((1) in the picture below) and then the “Business Transactions feed” sub-tab ((2) in the picture).
 
 ![To get to the "Business Transaction feed" window, please click on the "Realtime Streaming" menu (1) and then on the "Business Transaction feeds" tab (2)](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture03.png)
 
@@ -164,9 +164,9 @@ As mentioned before, the AppMon server posts its data using [Google's protobuf f
 
 ## Obtaining the ".proto" file
 
-A **".proto"** file describes the objects' format (like a WSDL in the web services' world). You can download this file by clicking on the hyperlink in the _"Business Transaction feed"_ window (1).
+A **".proto"** file describes the objects' format (like a WSDL in the web services' world). You can download this file by clicking on the hyperlink in the _"Business Transaction feed"_ window ((1) in the picture below).
 
-When you click, a new window will appear (2): click then on the _"save to file"_ button and save the file somewhere on your disk (3).
+When you click, a new window will appear ((2) in the picture): click then on the _"save to file"_ button and save the file somewhere on your disk ((3) in the picture).
 
 ![How to retrieve the ".proto" file: Click on the hyperlink (1), a new window appears (2) and then click on the "save to file" button (3)](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture12.png)
 
