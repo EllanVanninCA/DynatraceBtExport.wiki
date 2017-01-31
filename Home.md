@@ -8,9 +8,9 @@ To remedy to this, I decided to create a step-by-step guide on how to use the re
 In this case, I have decided to use a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/). This framework is often used in microservice architectures as it has multiple assets: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large data manipulation on the JVM (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).
 This post will allow you to export data to such a powerful large-scale data processing and go beyond the possibilities offered by AppMon.
 
-For example, I decided to use the exported data in an **OLAP  datawarehouse**. This datawarehouse would allow me to slice and dice the captured data and run more detailed analysis on what is happening on my website. Though it is not covered in this post, this might be the subject of another one.
+For example, in my case, I decided to use the exported data in an **OLAP  datawarehouse** using [Mondrian](http://community.pentaho.com/projects/mondrian/). This would allow me to slice and dice the captured data and run more detailed analysis on what is happening on my website. Though it is not covered in this post, this might be the subject of another one.
 
-Today, to remain as simple as possible, I will attempt to avoid the specifics of the _Play platform_ so everyone can understand what I am doing and adapt it to their system.
+Today, to remain as simple as possible, I will focus on the data export. While doing it, I will attempt to avoid the specifics of the _Play platform_ so everyone can understand what I am doing and adapt it to their system.
 
 # Description of what Business Transactions are and recap of what we’ll do
 
