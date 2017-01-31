@@ -1,12 +1,16 @@
-I have been a Dynatrace AppMon expert for years and sometimes feel as if this tool was my own.
-Unfortunately, being so used to it, I am often frustrated when I see that my customers don’t use it to its full extent. (Think of it as having a Ferrari and only use the first gear: it’s nice and everybody envies you but you could do so much more)!
+# How to use the AppMon Business Transaction feed to export data to a Play microservice
+
+My name is **Chris André** and I have been a [Dynatrace AppMon expert for years](https://ca.linkedin.com/in/chrisandre). So much so indeed, that I sometimes feel as if this tool was my own.
+Unfortunately, being so used to it, I often get frustrated when I see that my customers don’t use it to its full extent. (Think of it as having a Ferrari and only use the first gear: it’s nice and everybody envies you but you could do so much more)!
 
 To remedy to this, I decided to create a step-by-step guide on how to use the real-time Business Transactions feed provided out of the box.
 
-In this case, I have decided to use a micro-services framework I have been using for years: [Play from Lightbend](https://www.playframework.com/). This framework is often used in microservice architectures as it has multiple assets: non-blocking IO, low memory usage, handles JSON natively… It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large data manipulation on the JVM (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).
+In this case, I have decided to use a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/). This framework is often used in microservice architectures as it has multiple assets: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large data manipulation on the JVM (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).
 This post will allow you to export data to such a powerful large-scale data processing and go beyond the possibilities offered by AppMon.
 
-To remain as simple as possible, I will attempt to avoid the specifics of the platform so everyone can understand and adapt it to their system.
+For example, I decided to use the exported data in an **OLAP  datawarehouse**. This datawarehouse would allow me to slice and dice the captured data and run more detailed analysis on what is happening on my website. Though it is not covered in this post, this might be the subject of another one.
+
+Today, to remain as simple as possible, I will attempt to avoid the specifics of the _Play platform_ so everyone can understand what I am doing and adapt it to their system.
 
 # Description of what Business Transactions are and recap of what we’ll do
 
@@ -144,9 +148,9 @@ Now that we defined the new route, it is time for us to launch the application a
 
 ![Screenshot of the command line when you type "activator run"](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture10.png)
 
-This launches SBT in development mode. **By default, it'll listen for incoming request on port 9000**. Let's give it a try!
+This launches _Activator_ in development mode. **By default, it'll listen for incoming request on port 9000**. Let's give it a try!
 
-Since we the HTTP method we want to try is `POST`, we can't just type the address in our browser as it would send it as a `GET`. Instead, we'll type a command in the command line to execute this web request:
+Since the HTTP method we want to try is `POST`, we **cannot** just type the address in our browser as it would send it as a `GET`. Instead, we'll type a command in the command line to execute this web request:
 
 ```
     curl "http://localhost:9000/btExportUri" -X POST
@@ -208,7 +212,7 @@ In my case, since I was in the same folder as my _".proto"_ file, I typed:
 
 Once the compiler completes, your source files will be located in the output folder. If these files are not located in the source folder of your application, move them to the proper location.
 
-# Import protobuf as a library for the SBT project
+# Import protobuf as a library for the _Activator_ project
 
 The created java file relies on the Protobuf java library for many of its base classes and interfaces. If you've tried to compile the source from the previous step, you most probably encountered compilation errors. These errors are caused by the missing library.
 
