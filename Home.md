@@ -1,16 +1,17 @@
 # How to use the AppMon Business Transaction feed to export data to a Play microservice
 
-My name is **Chris André** and I have been a [Dynatrace AppMon expert for years](www.linkedin.com/in/chrisandre). So much so indeed, that I sometimes feel as if this tool was my own.
-Unfortunately, being so used to it, I often get frustrated when I see that my customers don’t use it to its full extent. (Think of it as having a Ferrari and only using first gear: it’s nice and everybody envies you but you could do so much more)
+My name is **Chris André** and I have been a [Dynatrace AppMon expert for years](www.linkedin.com/in/chrisandre). So much so that I sometimes feel as if this tool was my own.
+Unfortunately, being so used to it, I can't help but feel bad when I see that my customers don’t use it to its full extent. Think of it as having a Ferrari and only using first gear: it’s nice and everybody envies you but you could do so much more.
 
-To remedy to this, I've created a step-by-step guide on how to use AppMon's real-time Business Transactions feed provided out of the box.
+This blog post is my contribution to those users who want to take their AppMon skills to the next level. In it, I give a step-by-step guide for using a powerful (but relatively unknown) AppMon feature: the real-time Business Transactions Feed.
 
-In this case, I'll use a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/)<sup name="a1">[1](#f1)</sup>. This framework is often used in microservice architectures as it has multiple benefits: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large in-JVM data manipulation (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).  
-This post will show you how to export data to such a powerful large-scale data processing and go beyond the possibilities offered by AppMon.
+In this case, I'll combine AppMon and its out-of-the-box features with a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/)<sup name="a1">[1](#f1)</sup>. This framework is often used in microservice architectures as it has multiple benefits: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large in-JVM data manipulation (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).
+
+By the end of this post, you will know how to export AppMon data to this powerful large-scale data processing engine, taking you beyond the possibilities offered by AppMon alone.
 
 ## Why this article?
 
-Examples of what you can do with this data are multiple and the sky is your limit!
+AppMon is a fantastic tool that gives you a wealth of information. However, it doesn't take long to realize that beyond raw performance data, there is valuable business information locked inside. This article shows you how to unlock that data and use it in your daily reporting. Examples of what you can do with it are numerous and the sky is your limit!
 
 * You could **combine the results of business transactions and/or bypass AppMon's technical limitations (in particular, splitting limits)**. As [Shrimant, a former colleague (and current AppMon administrator)](https://www.linkedin.com/in/shrimant-saxena-2b7ba77a),  told me:
 > "...Storing historical data with AppMon is difficult, and doesn't allow to keep high resolution data for problem solving. This is a critical function for organizations with slow and cumbersome mechanics. While one could constantly keep and store session exports, there is far less tax on network and server architecture if one uses a live BT feed into a solution designed to process large amounts of data."
