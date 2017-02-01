@@ -170,10 +170,10 @@ This launches _Activator_ in development mode. **By default, it'll listen for in
 Since the HTTP method we want to try is `POST`, we **cannot** just type the address in our browser as it would send it as a `GET`. Instead, we'll type a command in the command line to execute this web request:
 
 ```
-    curl "http://localhost:9000/btExportUri" -X POST
+    curl "http://localhost:9000/btExport" -X POST
 ```
 
-![Screenshot of the command line when you type 'curl "http://localhost:9000/btExportUri" -X POST'](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture11.png)
+![Screenshot of the command line when you type 'curl "http://localhost:9000/btExport" -X POST'](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture11.png)
 
 **This command works on Linux and on OS X and will display the result message on the stdout.**
 
