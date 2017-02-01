@@ -173,7 +173,7 @@ Since the HTTP method we want to try is `POST`, we **cannot** just type the addr
     curl "http://localhost:9000/btExport" -X POST
 ```
 
-![Screenshot of the command line when you type 'curl "http://localhost:9000/btExport" -X POST'](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture11.png)
+![Screenshot of the command line when you type 'curl "http://localhost:9000/btExport" -X POST'](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture09.gif)
 
 **This command works on Linux and on OS X and will display the result message on the stdout.**
 
@@ -235,7 +235,7 @@ Once the compiler is installed, you can test the installation by typing the foll
     protoc --version
 ```
 
-![Screenshot of the command line when you type the command](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture13.png)
+![Screenshot of the command line when you type the command](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture07.gif)
 
 This will return the version of the protobuf compiler you have installed on your system.
 
@@ -257,6 +257,8 @@ In my case, since I was in the same folder as my _".proto"_ file, I typed:
 ```
 
 Once the compiler completes, your source files will be located in the output folder.
+
+![Screenshot of the command line when you type the command](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture08.gif)
 
 ## Use the object to read data when we receive it
 
