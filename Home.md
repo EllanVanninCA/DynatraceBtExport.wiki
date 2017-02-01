@@ -8,7 +8,16 @@ To remedy to this, I've created a step-by-step guide on how to use AppMon's real
 In this case, I'll use a micro-services framework I have been using for years: [**Play from Lightbend**](https://www.playframework.com/)<sup name="a1">[1](#f1)</sup>. This framework is often used in microservice architectures as it has multiple benefits: _extremely small and easy to deploy, non-blocking IO, low memory usage, handles JSON natively…_ It is also built on top of the [Scala programming language](https://www.scala-lang.org/) which is used more and more for large in-JVM data manipulation (most notably thanks to the [Apache Spark project!](http://spark.apache.org)).  
 This post will show you how to export data to such a powerful large-scale data processing and go beyond the possibilities offered by AppMon.
 
-For example, in my case, I decided to use the exported data in an **OLAP  datawarehouse** using [Mondrian](http://community.pentaho.com/projects/mondrian/). This would allow me to slice and dice the captured data and run more detailed analysis on what is happening on my website. Though it is not covered in this post, this might be the subject of another one.
+## Why this article?
+
+Examples of what you can do with this data are multiple and the sky is your limit!
+
+* You could **combine the results of business transactions and/or bypass AppMon's technical limitations (in particular, splitting limits)**. As a former colleague, [Shrimant](https://www.linkedin.com/in/shrimant-saxena-2b7ba77a),  told me:
+> "...Storing historical data with AppMon is difficult, and doesn't allow to keep high resolution data for problem solving. This is a critical function for organizations with slow and cumbersome mechanics. While one could constantly keep and store session exports, there is far less tax on network and server architecture if one uses a live BT feed into a solution designed to process large amounts of data."
+
+* You could use AppMon as a datasource for your loyalty offer system: this way if one of your most valued customers encounters a problem while making a purchase, **you could proactively call him and help him complete his purchase**. 
+
+* In my case, I decided to use the exported data in an **OLAP  datawarehouse** using [Mondrian](http://community.pentaho.com/projects/mondrian/). This would allow me to slice and dice the captured data and run more detailed analysis on what is happening on my website. Though it is not covered in this post, this might be the subject of another one.
 
 Today, to remain as simple as possible, I will focus on the data export. While doing it, **I'll avoid platform specifics** so everyone can understand what I am doing and adapt it to their system.
 
