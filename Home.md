@@ -12,7 +12,7 @@ This post will show you how to export data to such a powerful large-scale data p
 
 Examples of what you can do with this data are multiple and the sky is your limit!
 
-* You could **combine the results of business transactions and/or bypass AppMon's technical limitations (in particular, splitting limits)**. As a former colleague, [Shrimant](https://www.linkedin.com/in/shrimant-saxena-2b7ba77a),  told me:
+* You could **combine the results of business transactions and/or bypass AppMon's technical limitations (in particular, splitting limits)**. As [Shrimant, a former colleague (and current AppMon administrator)](https://www.linkedin.com/in/shrimant-saxena-2b7ba77a),  told me:
 > "...Storing historical data with AppMon is difficult, and doesn't allow to keep high resolution data for problem solving. This is a critical function for organizations with slow and cumbersome mechanics. While one could constantly keep and store session exports, there is far less tax on network and server architecture if one uses a live BT feed into a solution designed to process large amounts of data."
 
 * You could use AppMon as a datasource for your loyalty offer system: this way if one of your most valued customers encounters a problem while making a purchase, **you could proactively call him and help him complete his purchase**. 
