@@ -218,7 +218,7 @@ To add the library to the `CLASSPATH`, the easiest way is to edit the **'build.s
 This file, automatically created by _Activator_, is the project deployment descriptor.
 Modifying it will tell Activator to import the library into the `CLASSPATH` and use it.
 
-![This is how your "build.sbt" file should look like once you're done](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture14.png)
+![This is how your "build.sbt" file should look like once you're done](https://github.com/EllanVanninCA/DynatraceBtExport/blob/master/images/Picture15.png)
 
 ### Generate a java file from the protobuf file provided by Dynatrace
 
